@@ -1,0 +1,4 @@
+<resources>
+ <item name="connection_status" type="id"/>
+ <item name="connection_settings" type="id"/>
+</resources>

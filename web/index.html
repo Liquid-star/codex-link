@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f8faf7"><title>Codex Link</title><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/app.css"><link rel="stylesheet" href="/workspace.css"><link rel="stylesheet" href="/vendor/katex-0.19.1/katex.min.css"></head>
+<body>
+<div class="app-shell">
+ <button class="scrim hidden" id="scrim" aria-label="关闭会话列表"></button>
+ <aside class="sidebar" id="sidebar">
+  <div class="brand"><img src="/icon.svg" alt="" width="32" height="32"><span>Codex Link</span><button class="icon-button mobile-only" id="close-sidebar" aria-label="关闭会话列表">×</button></div>
+  <button class="new-chat" id="new-chat"><span class="plus">＋</span> 新建会话 <span class="shortcut">↗</span></button>
+  <label class="search-box"><span>⌕</span><input id="search" placeholder="搜索会话" maxlength="160" autocomplete="off" aria-label="搜索会话"></label>
+  <div class="sidebar-controls">
+   <div class="sidebar-modes" role="group" aria-label="会话组织方式"><button id="sidebar-recent" aria-pressed="true">最近</button><button id="sidebar-projects" aria-pressed="false">按项目</button></div>
+   <button class="text-button" id="refresh-threads">刷新</button>
+  </div>
+  <nav id="thread-list" aria-label="会话列表"><div class="list-empty">正在连接电脑…</div></nav>
+  <button class="text-button load-more hidden" id="load-more">加载更早的会话</button>
+  <div class="sidebar-footer"><span class="connection-dot" id="connection-dot"></span><div><strong id="host-name">你的电脑</strong><small id="connection-label">私人连接</small></div></div>
+  <div id="resize-sidebar" class="sidebar-resizer" role="separator" tabindex="0" aria-orientation="vertical" aria-label="调整会话侧栏宽度" aria-controls="sidebar" title="拖动调整宽度"></div>
+ </aside>
+ <main class="main">
+  <header class="chat-header"><button class="icon-button mobile-only" id="open-sidebar" aria-label="打开会话列表">☰</button><div class="header-titles"><h1 id="thread-title">和电脑上的 Codex，一起继续</h1><p id="thread-path">你的会话，随时接续</p></div><button class="model-chip hidden" id="open-settings"><span id="model-label">模型设置</span><span>⌄</span></button><button class="icon-button hidden" id="open-thread-actions" aria-label="当前会话操作" title="会话操作">⋯</button></header>
+  <div class="quota-bar">
+   <button class="quota-summary" id="open-usage" type="button" aria-haspopup="dialog"><span>剩余额度</span><strong id="quota-summary">读取中…</strong><small id="quota-stale" hidden>上次读数</small><span aria-hidden="true">›</span></button>
+  </div>
+  <div id="notice" class="notice hidden" role="status"></div>
+  <div class="sync-state hidden" id="sync-state" role="status"><span id="sync-text"></span><button class="text-button" id="retry-sync">重试同步</button></div>
+  <section id="welcome" class="welcome"><div class="welcome-icon"><img src="/icon.svg" alt="" width="58" height="58"></div><div class="eyebrow">YOUR WORK, WITH YOU</div><h2>离开电脑，<br>也能继续手头的事。</h2><p>接续同一个 Codex 会话，查看进度、补充想法，<br class="desktop-only">把需要确认的事留在自己手中。</p><div class="welcome-actions"><button class="primary-button" id="welcome-new">新建会话 <span>↗</span></button><button class="secondary-button" id="welcome-threads">查看已有会话</button></div><div class="welcome-note"><span class="connection-dot"></span> 手机与你的电脑，通过私人通道连接</div></section>
+  <section id="conversation" class="conversation hidden" tabindex="0" aria-label="会话记录">
+    <div class="history-hint hidden" id="history-hint">
+      <span id="history-status" role="status"></span>
+      <button class="secondary-button hidden" id="older-messages">重试读取</button>
+    </div>
+    <div class="timeline" id="timeline" role="log" aria-label="会话内容"></div>
+    <div id="requests" class="requests"></div>
+    <div class="activation hidden" id="activation"><div><strong>接续电脑上的这个会话</strong><p>当前可先阅读记录。接续后可发送消息并处理审批。</p></div><button class="primary-button" id="activate-thread">接续此会话</button></div>
+  </section>
+  <button class="jump-latest hidden" id="jump-latest">↓ 回到最新</button>
+  <footer class="composer-wrap" id="composer-wrap">
+   <button class="pending-requests hidden" id="pending-requests" type="button" aria-controls="requests">有请求待处理 · 查看</button>
+   <div class="run-indicator hidden" id="run-indicator"><span class="pulse-dot"></span><span id="run-label">Codex 正在处理</span><span class="run-line"></span></div>
+   <div id="draft-images" class="draft-images" aria-label="待发送的附件与引用"></div>
+   <form id="composer" class="composer">
+    <div id="mention-popup" class="mention-popup hidden" aria-label="引用会话候选"></div>
+    <textarea id="message" rows="1" placeholder="输入消息，接续电脑上的工作…" aria-label="消息"></textarea>
+    <div class="composer-bottom"><div class="composer-tools">
+     <button type="button" class="icon-button" id="add-image" title="添加图片" aria-label="添加图片">＋</button>
+     <button type="button" class="composer-tool" id="open-project-files" title="浏览电脑项目文件" aria-label="项目文件">文件</button>
+     <button type="button" class="composer-tool" id="open-mentions" title="引用会话" aria-label="引用会话">@</button>
+     <span id="composer-hint">可拖入文件或粘贴图片</span>
+    </div><button class="send-button" id="send" type="submit" aria-label="发送消息" disabled>↑</button></div>
+   </form>
+   <input id="image-input" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden>
+   <p class="footer-note"><span id="footer-model">Codex Link</span><span>工作始终在你的电脑上运行</span></p>
+  </footer>
+ </main>
+</div>
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-card"><div class="modal-heading"><h2 id="modal-title"></h2><button id="close-modal" class="icon-button" aria-label="关闭">×</button></div><div id="modal-body"></div></div></div>
+<div id="toast" class="toast hidden" role="status"></div>
+<script src="/vendor/katex-0.19.1/katex.min.js" defer></script>
+<script src="/math.js" defer></script>
+<script src="/flowchart.js" defer></script>
+<script src="/workspace.js" defer></script>
+<script src="/app.js" defer></script>
+</body></html>
